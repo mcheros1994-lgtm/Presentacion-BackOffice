@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reporte Power BI - Claro</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      background: #ffffff; 
+      margin: 0; 
+      padding: 0;
+    }
+    header {
+      background: #e30613;
+      color: white;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 20px;
+      position: relative;
+    }
+    header img {
+      height: 200px;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: bold;
+    }
+    #login, #reporte { 
+      margin-top: 30px; 
+    }
+    input[type="email"] {
+      padding: 10px;
+      width: 250px;
+      border: 2px solid #e30613;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #e30613;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    button:hover {
+      background: #b2050f;
+    }
+    iframe { 
+      width: 95%; 
+      height: 90vh; 
+      border: none; 
+      margin-top: 20px; 
+    }
+
+    /* Estilo galería */
+    .galeria {
+      margin: 25px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 25px;
+      width: 85%;
+    }
+    .galeria img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .galeria img:hover {
+      transform: scale(1.5);
+    }
+
+    h2.titulo-galeria {
+      margin-top:40px; 
+      background:#e30613; 
+      color:#fff; 
+      padding:10px 25px; 
+      display:inline-block;
+      border-radius: 6px;
+      font-size: 22px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 80%;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #e30613;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+    .modal-content button {
+      margin-top: 20px;
+      background: #e30613;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .modal-content button:hover {
+      background: #b2050f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo Claro">
+    <h1>Claro Perú - Acceso al Reporte</h1>
+  </header>
+
+  <!-- Login -->
+  <div id="login">
+    <p>Ingresa tu correo autorizado para ver el reporte:</p>
+    <input type="email" id="correo" placeholder="tu@correo.com">
+    <button onclick="acceder()">Ingresar</button>
+  </div>
+
+  <!-- Galería -->
+  <h2 class="titulo-galeria">Galería</h2>
+  <div class="galeria"> 
+    <img src="Back_Office_Campanas.png" alt="Back Office Campañas">
+    <img src="Alquiler_de_Repetidores.png" alt="Alquiler de Repetidores">
+    <img src="Cambio_de_Equipo.png" alt="Cambio de Equipo">
+    <img src="Cambio_de_Tecnologia.png" alt="Cambio de Tecnología">
+    <img src="Clientes_Whitelist.png" alt="Clientes Whitelist">
+    <img src="Desconectados_e_Intermitentes.png" alt="Desconectados e Intermitentes">
+    <img src="Senal_Pobre.png" alt="Señal Pobre">
+    <img src="Up_y_Cross.png" alt="Up y Cross">
+  </div>
+
+  <!-- Reporte -->
+  <div id="reporte" style="display:none;">
+    <iframe src="https://app.powerbi.com/reportEmbed?reportId=ccae2687-b3a5-476f-a246-752d51db0887&autoAuth=true&ctid=8c2ed67a-3be3-4231-aaba-19ffae3d3f6c&actionBarEnabled=true&reportCopilotInEmbed=true"></iframe>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <p>Correo no autorizado. Contacta con Manuel Chero.</p>
+      <button onclick="cerrarModal()">Aceptar</button>
+    </div>
+  </div>
+
+  <script>
+    const correosPermitidos = [
+      "persona1@claro.com.pe",
+      "persona2@gmail.com"
+    ];
+
+    function acceder() {
+      let correo = document.getElementById("correo").value.trim().toLowerCase();
+      if(correosPermitidos.includes(correo)){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("reporte").style.display = "block";
+      } else {
+        document.getElementById("modal").style.display = "flex";
+        // Aseguramos que login siga visible para reintentar
+        document.getElementById("login").style.display = "block";
+        document.getElementById("reporte").style.display = "none";
+      }
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+      // Limpiar campo para volver a ingresar
+      document.getElementById("correo").value = "";
+      document.getElementById("correo").focus();
+    }
+  </script>
+</body>
+</html>
